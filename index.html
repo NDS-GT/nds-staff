@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NDS — Staff Application</title>
+<style>
+:root{color-scheme:dark;--bg:#090e14;--panel:#101922;--border:#273847;--muted:#a0b1c2;--accent:#88e8eb;--text:#edf4f7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#17343f 0,transparent 44%),var(--bg);font:16px/1.55 system-ui,sans-serif;color:var(--text)}main{max-width:760px;margin:auto;padding:32px 18px 70px}header{padding:10px 0 32px}.brand{font-size:1rem;font-weight:800;letter-spacing:.16em;color:var(--accent)}h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.03;margin:18px 0 12px;letter-spacing:-.055em}header p{color:var(--muted);margin:0;max-width:560px}.status{display:inline-flex;align-items:center;gap:.5rem;border:1px solid #406b66;border-radius:24px;color:#b8f6dc;font-size:.75rem;padding:4px 10px;vertical-align:middle;margin-left:10px;letter-spacing:0}.dot{width:7px;height:7px;background:#80e7b4;border-radius:50%}section{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:24px;margin:0 0 16px}h2{font-size:1.13rem;margin:0 0 18px;color:var(--accent)}label{display:block;font-weight:650;margin:18px 0 7px}label:first-child{margin-top:0}small,.hint{font-size:.85rem;color:var(--muted);font-weight:400}.hint{margin:0 0 10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid label{margin-top:0}input:not([type=checkbox]),textarea,select{width:100%;display:block;background:#0b121a;color:var(--text);border:1px solid var(--border);border-radius:9px;padding:12px;font:inherit;outline:none}textarea{resize:vertical;min-height:105px}input:focus,select:focus,textarea:focus,button:focus-visible{border-color:var(--accent);outline:2px solid #88e8eb55;outline-offset:2px}textarea::placeholder,input::placeholder{color:#71869a}.check{display:flex;gap:12px;align-items:flex-start;font-weight:500;margin:14px 0}.check input{margin-top:5px;accent-color:var(--accent);width:18px;height:18px;flex-shrink:0}.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}button{cursor:pointer;border:1px solid transparent;border-radius:9px;padding:12px 17px;font:inherit;font-weight:750;background:var(--accent);color:#081319}button.secondary{background:transparent;border-color:var(--border);color:var(--text)}button:hover{filter:brightness(1.1)}#result{scroll-margin-top:20px}#output{min-height:240px}footer{color:var(--muted);font-size:.85rem;text-align:center;margin-top:16px}#feedback{min-height:1.4em;color:var(--accent)}[hidden]{display:none!important}@media(max-width:520px){main{padding-top:20px}section{padding:17px}.grid{grid-template-columns:1fr;gap:12px}.btns button{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">NDS / GORILLA TAG <span class="status"><span class="dot"></span> Recruiting</span></div>
+<h1>Become a moderator.</h1>
+<p>Help keep NDS fun, fair and welcoming. Tell us about yourself and how you would handle moderation on our server.</p>
+</header>
+<form id="application">
+<section><h2>01 — About you</h2>
+<div class="grid"><div><label for="discord">Discord username *</label><input id="discord" name="Discord username" placeholder="username" maxlength="60" required></div>
+<div><label for="player">Gorilla Tag username *</label><input id="player" name="Gorilla Tag username" placeholder="In-game name" maxlength="60" required></div></div>
+<div class="grid" style="margin-top:18px"><div><label for="zone">Time zone *</label><input id="zone" name="Time zone" placeholder="e.g. CET / EST" maxlength="50" required></div>
+<div><label for="availability">Weekly availability *</label><select id="availability" name="Weekly availability" required><option value="">Select hours</option><option>Under 3 hours</option><option>3–5 hours</option><option>6–10 hours</option><option>11+ hours</option></select></div></div>
+<label for="played">How long have you played NDS? *</label><input id="played" name="NDS experience" required maxlength="120" placeholder="e.g. a few weeks">
+</section>
+<section><h2>02 — Your experience</h2>
+<label for="motivation">Why do you want to become a moderator on NDS? *</label><textarea id="motivation" name="Why do you want to become a moderator?" maxlength="1800" required></textarea>
+<label for="goals">What are your goals as a staff member? *</label><textarea id="goals" name="Staff goals" maxlength="1800" required></textarea>
+<label for="experience">Have you had any past moderation experience? *</label><p class="hint">Include server names, roles, how long you were staff, member counts if known, and responsibilities. No previous experience is required to complete the form.</p><textarea id="experience" name="Previous moderation experience" maxlength="2200" placeholder="Be specific. If none, say so." required></textarea>
+<label for="strengths">Why should we choose you? *</label><textarea id="strengths" name="Why should we choose you?" maxlength="1800" required></textarea>
+</section>
+<section><h2>03 — Moderation scenarios</h2>
+<label for="toxicity">Two players are arguing and insulting each other. What would you do? *</label><textarea id="toxicity" name="Scenario: players arguing" maxlength="1800" required></textarea>
+<label for="cheating">Someone reports a player for cheating, but you have no clear evidence. How do you handle it? *</label><textarea id="cheating" name="Scenario: cheating report" maxlength="1800" required></textarea>
+<label for="friend">Your friend breaks a server rule. How would you respond? *</label><textarea id="friend" name="Scenario: friend breaking rules" maxlength="1800" required></textarea>
+<label for="abuse">You notice another staff member abusing their permissions. What would you do? *</label><textarea id="abuse" name="Scenario: staff abuse" maxlength="1800" required></textarea>
+</section>
+<section><h2>04 — Final details</h2>
+<label for="notes">Anything else you want us to know? <small>(optional)</small></label><textarea id="notes" name="Additional notes" maxlength="1800"></textarea>
+<label class="check"><input type="checkbox" id="honest" required> I confirm my answers are honest and I will treat players fairly, follow staff rules, and avoid abusing my permissions.</label>
+<p class="hint">Your answers stay on this device until you copy or download them. Send the completed application privately to NDS staff for review. Do not include passwords or private personal information.</p>
+<button type="submit">Prepare application →</button>
+</section>
+</form>
+<section id="result" hidden><h2>Application ready</h2><p class="hint">Copy the text or download it, then send it to the NDS staff team. The form does not send applications automatically.</p><label for="output">Your application</label><textarea id="output" readonly></textarea><div class="btns"><button id="copy" type="button">Copy application</button><button id="download" class="secondary" type="button">Download .txt</button><button id="edit" class="secondary" type="button">Edit answers</button></div><p id="feedback" role="status"></p></section>
+<footer>NDS · Gorilla Tag community</footer>
+</main>
+<script>
+const form=document.querySelector('#application'), result=document.querySelector('#result'), output=document.querySelector('#output'), feedback=document.querySelector('#feedback');
+form.addEventListener('submit', e=>{
+ e.preventDefault();
+ if(!form.reportValidity())return;
+ const lines=['NDS | Staff Application',''];
+ for(const [key,value] of new FormData(form).entries()) lines.push(key+':',String(value).trim()||'(Not provided)','');
+ lines.push('Staff agreement: Confirmed.');
+ output.value=lines.join('\n');result.hidden=false;feedback.textContent='';result.scrollIntoView({behavior:'smooth'});
+});
+document.querySelector('#copy').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(output.value);feedback.textContent='Copied!';}
+ catch{output.focus();output.select();try{if(document.execCommand('copy'))feedback.textContent='Copied!';else throw new Error()}catch{feedback.textContent='Select and copy the text manually.';}}
+});
+document.querySelector('#download').addEventListener('click',()=>{
+ const url=URL.createObjectURL(new Blob([output.value],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='NDS_Staff_Application.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);feedback.textContent='Download requested.';
+});
+document.querySelector('#edit').addEventListener('click',()=>{result.hidden=true;form.scrollIntoView({behavior:'smooth'});});
+form.addEventListener('input',()=>{if(!result.hidden){result.hidden=true;feedback.textContent='';}});
+</script>
+</body></html>
